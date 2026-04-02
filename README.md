@@ -13,12 +13,18 @@ pip install pandas numpy matplotlib seaborn scikit-learn statsmodels torch
 ---
 ##  Usage Instructions
 ### 1. Run EDA and Traditional Models (Linear Regression+SARIMA.ipynb)
-This script performs complete data cleaning, anomaly detection, visual EDA, and trains/evaluates multiple traditional time series models, finally outputting 30-day future predictions.
-
+This Jupyter Notebook performs complete data cleaning, anomaly detection, visual EDA, and trains/evaluates multiple traditional time series models, finally outputting 30-day future predictions.
+```bash
+# Open the notebook
+jupyter notebook Linear Regression+SARIMA.ipynb
+```
 ### 2. Run Deep Learning Neural Network Model (Neural Network.py)
 This script uses past 14 days of data as features, combined with weekly periodic features, to train via MLP neural network and output 30-day rolling predictions.
-
+```bash
+python "Neural Network.py"
+```
 ---
+
 ##  Core Methodology
 ### Data Preprocessing (Common Logic for Both Scripts)
 *   **Anomaly Detection**: For data after February 6, 2023 (post-COVID recovery period), calculate 14-day rolling median and identify data below 40% of the median as anomalies caused by extreme weather (e.g., typhoons) or unexpected events.
@@ -68,3 +74,5 @@ The system automatically outputs prediction accuracy for each model, helping dec
 ##  Notes
 *   The deep learning script (`Neural Network.py`) uses hardcoded time nodes when dividing datasets (training start: 2024-01-01). If you need to process data from other time periods, please modify the `divide_dataset` parameters in `__main__`.
 *   The neural network predicts future 30 days using **autoregressive rolling prediction** (using the previous prediction as input for the next step), and errors may accumulate as the prediction horizon increases.
+
+
